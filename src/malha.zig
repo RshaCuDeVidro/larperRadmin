@@ -2921,6 +2921,9 @@ test "§7.4: a regra de liberação do relay" {
 }
 
 test "a rota do aceitante: a da anexação, ou a do caminho até o servidor do iniciador" {
+    // A std do Zig 0.17 ainda não manda UDP (nem fecha um `accept` pendente) direito no
+    // Windows: lá o larperd fica só no relay (larperd.zig, `so_relay`), e este caminho não roda.
+    if (@import("builtin").os.tag == .windows) return error.SkipZigTest;
     var md: anexacao.Modelo = .init(testing.allocator);
     defer md.deinit();
     var mt: Io.Mutex = .init;

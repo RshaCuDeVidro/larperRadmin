@@ -405,6 +405,9 @@ fn respondedorTeste(io: Io, e: *Escuta, rid: u64, cid: u64, eco: []const u8) !vo
 }
 
 test "rendezvous em loopback: preâmbulo, checksum e o stream depois; preâmbulo errado fica sem resposta" {
+    // A std do Zig 0.17 ainda não manda UDP (nem fecha um `accept` pendente) direito no
+    // Windows: lá o larperd fica só no relay (larperd.zig, `so_relay`), e este caminho não roda.
+    if (@import("builtin").os.tag == .windows) return error.SkipZigTest;
     const io = testing.io;
     var e = try Escuta.abrir(io);
     defer e.fechar(io);

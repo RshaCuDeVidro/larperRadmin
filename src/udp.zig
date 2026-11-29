@@ -425,6 +425,9 @@ fn aceitanteE2e(l: *Lado, nonce: u16, candidatos: []const Io.net.IpAddress, limi
 }
 
 test "de ponta a ponta: punch com porta aprendida, ENET, handshake de peer, quadros e o silêncio" {
+    // A std do Zig 0.17 ainda não manda UDP (nem fecha um `accept` pendente) direito no
+    // Windows: lá o larperd fica só no relay (larperd.zig, `so_relay`), e este caminho não roda.
+    if (@import("builtin").os.tag == .windows) return error.SkipZigTest;
     const io = testing.io;
     const i = try testing.allocator.create(Lado);
     defer testing.allocator.destroy(i);

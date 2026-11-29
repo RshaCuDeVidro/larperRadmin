@@ -130,7 +130,7 @@ Tudo está na janela. O `larperd` também funciona pela linha de comando:
 | Gerenciar redes (expulsar, admin, excluir, permitidos, convidado) | pronto, ainda sem teste no oficial |
 | Canal com os peers pelo relay TCP | pronto, testado com peers reais |
 | Interface virtual no Linux (TAP) | pronta, testada com peers reais (ping pelo relay) |
-| Interface virtual no Windows (Wintun) | abre e configura o IP; falta testar num Windows de verdade |
+| Windows | compila e passa nos testes num Windows de verdade (no CI); o app em si ainda não rodou numa máquina. Por enquanto vai só pelo relay: a rede do Zig 0.17 no Windows ainda falha no envio e no connect de UDP, então os caminhos diretos, as respostas do DNS mágico e o endereço de LAN do painel esperam por isso |
 | UDP direto (ENET) | pronto, testado com um cliente oficial do Windows (~42 ms) |
 | TCP direto e UES | prontos, testados em loopback; falta um peer real |
 | Descoberta de jogos na LAN | pronta, ligada por padrão |

@@ -136,7 +136,7 @@ The command names are in Portuguese, like the rest of the code.
 | Managing networks (kick, admin, delete, allowlist, guest) | done, not yet tested on the official server |
 | Peer tunnel over the TCP relay | done, tested with real peers |
 | Virtual interface on Linux (TAP) | done, tested with real peers (ping through the relay) |
-| Virtual interface on Windows (Wintun) | opens and sets the IP; not yet tested on a real Windows machine |
+| Windows | builds and passes the tests on a real Windows in CI; the app itself not yet tried on a real machine. For now it runs relay-only: Zig 0.17's Windows networking still fails on UDP sends and connects, so direct paths, the magic DNS replies and the phone panel's LAN address wait for that |
 | Direct UDP (ENET) | done, tested with an official Windows client (~42 ms) |
 | Direct TCP and UES | done, tested in loopback; not yet with a real peer |
 | LAN game discovery | done, on by default |

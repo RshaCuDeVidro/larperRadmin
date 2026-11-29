@@ -1138,10 +1138,16 @@ fn deMalhaParaMalha(repasse: Repasse, rota: malha.Rota) !void {
 }
 
 test "malha de ponta a ponta por TCP direto: o broker repassa o 2 como 6 e o canal sai direto" {
+    // A std do Zig 0.17 ainda não manda UDP (nem fecha um `accept` pendente) direito no
+    // Windows: lá o larperd fica só no relay (larperd.zig, `so_relay`), e este caminho não roda.
+    if (@import("builtin").os.tag == .windows) return error.SkipZigTest;
     try deMalhaParaMalha(.{ .tcp = .repassar, .udp = false }, .tcp);
 }
 
 test "malha de ponta a ponta por UDP direto: o 28 vira 29, punch, ENET e o canal sai direto" {
+    // A std do Zig 0.17 ainda não manda UDP (nem fecha um `accept` pendente) direito no
+    // Windows: lá o larperd fica só no relay (larperd.zig, `so_relay`), e este caminho não roda.
+    if (@import("builtin").os.tag == .windows) return error.SkipZigTest;
     try deMalhaParaMalha(.{ .tcp = .nao, .udp = true }, .udp);
 }
 

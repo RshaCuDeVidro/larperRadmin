@@ -1247,6 +1247,10 @@ const Daemon = struct {
             .ao_mudar = aoMalha,
             .ao_evento = aoEvento,
             .ao_transferencia = aoTransferencia,
+            // No Windows, a std do Zig 0.17 ainda falha no UDP (envio e connect) e num `accept`
+            // fechado por fora: os caminhos diretos ficam desligados e tudo vai pelo relay, que
+            // passa nos testes lá.
+            .so_relay = builtin.os.tag == .windows,
             .pasta_recebidos = d.pasta_recebidos,
             .ctx = d,
         };

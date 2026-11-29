@@ -333,6 +333,9 @@ const Hosts = struct {
 const hosts_teste = [_][4]u8{ .{ 127, 0, 0, 2 }, .{ 127, 0, 0, 3 } };
 
 test "UES em loopback: os dois concordam, ou variam por destino" {
+    // A std do Zig 0.17 ainda não manda UDP (nem fecha um `accept` pendente) direito no
+    // Windows: lá o larperd fica só no relay (larperd.zig, `so_relay`), e este caminho não roda.
+    if (@import("builtin").os.tag == .windows) return error.SkipZigTest;
     const io = testing.io;
     var h: Hosts = .{};
     const op = try h.iniciar(io, 2);
@@ -354,6 +357,9 @@ test "UES em loopback: os dois concordam, ou variam por destino" {
 }
 
 test "UES em loopback: só um responde, ou ninguém (a resposta de outra porta não vale)" {
+    // A std do Zig 0.17 ainda não manda UDP (nem fecha um `accept` pendente) direito no
+    // Windows: lá o larperd fica só no relay (larperd.zig, `so_relay`), e este caminho não roda.
+    if (@import("builtin").os.tag == .windows) return error.SkipZigTest;
     const io = testing.io;
     const sock = try (Io.net.IpAddress{ .ip4 = .unspecified(0) }).bind(io, .{ .mode = .dgram });
     defer sock.close(io);

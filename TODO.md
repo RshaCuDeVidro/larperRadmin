@@ -71,6 +71,12 @@ Revisão de todo o código mexido desde 26/11, com os achados corrigidos:
 
 ## Pendências
 
+- [ ] Windows: os caminhos diretos (TCP/UDP), as respostas do DNS mágico e o IP de LAN do painel
+      esperam a std do Zig 0.17 no Windows. No primeiro CI num Windows de verdade (29/11), todo
+      envio UDP voltou `INVALID_ADDRESS_COMPONENT` (AFD.SEND_DATAGRAM), o `connect` de UDP voltou
+      `INVALID_PARAMETER` e um `accept` com o socket fechado por fora caiu no `.CANCELLED =>
+      unreachable` de `netAcceptWindows`. Até lá, o `larperd` roda só no relay no Windows e os 8
+      testes desses caminhos são pulados lá. Vale abrir uma issue no Zig com esses logs.
 - [ ] Testar com peers reais o que a revisão mudou: envio de arquivo entre dois larperRadmin, o
       DNS `.larper` no Linux (o `resolvectl` agora sobe com CAP_NET_ADMIN ambiente), o painel
       web com a chave no celular e a troca de identidade sob o systemd (sai com 75 e volta).

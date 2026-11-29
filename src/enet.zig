@@ -1370,6 +1370,9 @@ fn lerFrames(c: *Conexao, n: usize, grande: []const u8) !void {
 }
 
 test "ENET em loopback: handshake, mensagens nos dois sentidos com perda, uma fragmentada e o silêncio" {
+    // A std do Zig 0.17 ainda não manda UDP (nem fecha um `accept` pendente) direito no
+    // Windows: lá o larperd fica só no relay (larperd.zig, `so_relay`), e este caminho não roda.
+    if (@import("builtin").os.tag == .windows) return error.SkipZigTest;
     const io = testing.io;
     const p = try testing.allocator.create(Par);
     defer testing.allocator.destroy(p);
