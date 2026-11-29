@@ -1,0 +1,39 @@
+// vidro — cartões translúcidos flutuando sobre o wallpaper. O fundo é transparente: no Linux o
+// compositor (Hyprland, KDE…) desfoca o que está atrás; no Windows o DWM mostra a área de
+// trabalho. As cores vêm do pywal (`palette "wal"`), então o vidro se tinge com o wallpaper em
+// vez de pintar uma cor estranha por cima dele. Reflexo no topo de cada cartão, grão de vidro
+// fosco e a borda pegando a luz num canto. Sem aurora: atrás do vidro fica só o wallpaper.
+theme "vidro"
+palette "wal"
+window transparent=#true
+colors mode=dark {
+    bg        "alpha(mix(wal:0, black, 0.2), 0.30)"
+    surface   "alpha(mix(wal:0, black, 0.15), 0.74)"
+    rail      "alpha(mix(wal:0, black, 0.30), 0.80)"
+    sidebar   "alpha(mix(wal:0, black, 0.15), 0.74)"
+    elevated  "alpha(mix(wal:0, wal:15, 0.12), 0.90)"
+    overlay   "alpha(mix(wal:0, black, 0.35), 0.96)"
+    border    "alpha(wal:15, 0.10)"
+    hover     "alpha(wal:15, 0.06)"
+    selected  "alpha(wal:4, 0.22)"
+    shadow    "alpha(black, 0.45)"
+}
+colors mode=light {
+    bg        "alpha(white, 0.22)"
+    surface   "alpha(white, 0.66)"
+    rail      "alpha(white, 0.72)"
+    sidebar   "alpha(white, 0.66)"
+    elevated  "alpha(white, 0.86)"
+    overlay   "alpha(white, 0.97)"
+    border    "alpha(white, 0.65)"
+    hover     "alpha(black, 0.05)"
+    shadow    "alpha(black, 0.16)"
+}
+metrics radius=14
+styles {
+    style "painel" bg="@surface" radius=18 border-width=1.5 drop-shadow="@shadow" drop-shadow-size=26 drop-shadow-y=8 sheen=#true grain="alpha(@text, 0.035)" border-gradient="alpha(@text, 0.26) alpha(@text, 0.05) alpha(@text, 0.14)" border-gradient-angle=75
+}
+styles mode=light {
+    style "painel" bg="@surface" radius=18 border-width=1.5 drop-shadow="@shadow" drop-shadow-size=26 drop-shadow-y=8 sheen=#true grain="alpha(@text, 0.03)" border-gradient="alpha(white, 0.95) alpha(white, 0.35) alpha(white, 0.7)" border-gradient-angle=75
+}
+layout { stack { spacer } }

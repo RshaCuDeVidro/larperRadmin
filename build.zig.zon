@@ -1,0 +1,38 @@
+.{
+    .name = .larperradmin,
+    .version = "0.1.0",
+    .fingerprint = 0x2ef201126708b635,
+    .minimum_zig_version = "0.17.0",
+    .dependencies = .{
+        .inter = .{
+            .url = "https://github.com/rsms/inter/releases/download/v4.1/Inter-4.1.zip",
+            .hash = "N-V-__8AAAv-sAOXPycbcfSerQ5vsDx3k-PZC5fy2p9ScNi8",
+        },
+        .jetbrains_mono = .{
+            .url = "https://github.com/JetBrains/JetBrainsMono/releases/download/v2.304/JetBrainsMono-2.304.zip",
+            .hash = "N-V-__8AADWVlwASf7XCdCqpjVW5Jv_7oogANJ_H4_dIoEp6",
+        },
+        .font_awesome = .{
+            .url = "https://github.com/FortAwesome/Font-Awesome/releases/download/6.7.2/fontawesome-free-6.7.2-web.zip",
+            .hash = "N-V-__8AAImYXwH7J5vfF5BJxYJP7cdP-6UNDnsBOESy5zBO",
+        },
+        .larperkit = .{
+            .url = "git+https://github.com/RshaCuDeVidro/LarperKit?ref=v0.1.5#8d1663afdfb49f18fe618bb4885ed9686be9a103",
+            .hash = "larperkit-0.1.0-PuOLYFA8ZACzJ9hPfOQUgiJU5x7cQw9iqegx4YxIrau6",
+        },
+        // A wintun.dll oficial (assinada), só para os builds de Windows.
+        .wintun = .{
+            .url = "https://www.wintun.net/builds/wintun-0.14.1.zip",
+            .hash = "N-V-__8AAF1XGAA0OBouBSFBpXwAkOznbQvDIxAqbWD0KMAU",
+            .lazy = true,
+        },
+    },
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "src",
+        "assets",
+        "LICENSE",
+        "README.md",
+    },
+}

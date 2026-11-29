@@ -1,0 +1,15 @@
+theme "oceano"
+colors mode=dark {
+    bg "#0a0f18"; rail "#080c14"; sidebar "#0d131e"; surface "#111926"; elevated "#172131"; overlay "#1d293b"
+    text "#e6edf7"; muted "#98a8bf"; faint "#617088"; accent "#4ea1ff"; accent-text "#031326"; link "#7fc0ff"
+    border "alpha(#ffffff, 0.07)"; hover "alpha(#ffffff, 0.04)"; selected "alpha(#4ea1ff, 0.13)"
+    online "#3dd6a0"; idle "#f2b64c"; dnd "#f0606d"; danger "#f0606d"; shadow "alpha(#000000, 0.55)"
+}
+colors mode=light {
+    bg "#f1f5fa"; rail "#e8eef6"; sidebar "#ebf1f8"; surface "#ffffff"; elevated "#edf2f8"; overlay "#ffffff"
+    text "#142033"; muted "#536279"; faint "#8d9ab0"; accent "#1f6fe0"; accent-text "#ffffff"; link "#1f6fe0"
+    border "alpha(#142033, 0.09)"; hover "alpha(#142033, 0.04)"; selected "alpha(#1f6fe0, 0.10)"
+    online "#119a6c"; idle "#cc8a0c"; dnd "#dc4452"; danger "#dc4452"; shadow "alpha(#142033, 0.13)"
+}
+metrics radius=9
+layout { stack { waves color="alpha(@accent, 0.05)" color2="alpha(@accent, 0.10)" lines=7 seed=3; spacer } }

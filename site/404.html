@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" data-theme="violeta" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Not found · larperRadmin</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/larperRadmin/assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/larperRadmin/assets/site.css">
+<style>
+  .lost{min-height:100vh;display:grid;place-items:center;padding:24px}
+  .lost .panel{max-width:460px;width:100%;padding:28px;text-align:left}
+  .lost h1{margin:10px 0 8px;font-weight:740;font-size:clamp(1.8rem,6vw,2.4rem);letter-spacing:-.04em;line-height:1.05}
+  .lost h1 em{font-style:normal;color:var(--accent)}
+  .lost p{margin:0 0 18px;color:var(--muted)}
+  .lost pre{margin:0 0 20px;padding:12px 14px;border:1px solid var(--line);border-radius:var(--rad);background:var(--bg2);font:400 12px/1.7 var(--mono);color:var(--muted);overflow-x:auto}
+  .lost pre b{color:var(--danger);font-weight:400}
+</style>
+<script>
+(function(){var d=document.documentElement,T=['violeta','vidro','floresta','oceano','radar','terminal','grafite'];try{var t=localStorage.getItem('lr-theme')||'violeta',m=localStorage.getItem('lr-mode')||'',l=localStorage.getItem('lr-lang')||((navigator.language||'').toLowerCase().indexOf('pt')===0?'pt':'en');if(T.indexOf(t)<0)t='violeta';if(m!=='light'&&m!=='dark')m=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);d.setAttribute('data-mode',m);d.setAttribute('data-lang',l);}catch(e){}})();
+</script>
+</head>
+<body>
+<main class="lost">
+  <div class="panel">
+    <span class="kicker"><i style="background:var(--danger)"></i>404</span>
+    <h1 data-en="Peer <em>not found.</em>" data-pt="Peer <em>não encontrado.</em>">Peer <em>not found.</em></h1>
+    <pre><span>$ ping this-page.larper</span>
+<b data-en="request timed out" data-pt="tempo esgotado">request timed out</b></pre>
+    <p data-en="This address didn't answer. Maybe it went offline, or it never joined the network." data-pt="Esse endereço não respondeu. Vai ver ficou offline, ou nunca entrou na rede.">This address didn't answer. Maybe it went offline, or it never joined the network.</p>
+    <a class="btn primary" href="/larperRadmin/" data-en="← Back to the map" data-pt="← Voltar para o mapa">← Back to the map</a>
+  </div>
+</main>
+<script>
+(function(){if(document.documentElement.getAttribute('data-lang')!=='pt')return;document.documentElement.lang='pt-BR';document.title='Não encontrado · larperRadmin';var e=document.querySelectorAll('[data-pt]');for(var i=0;i<e.length;i++)e[i].innerHTML=e[i].getAttribute('data-pt');})();
+</script>
+</body>
+</html>

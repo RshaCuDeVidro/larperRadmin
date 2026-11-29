@@ -1,0 +1,618 @@
+<!doctype html>
+<html lang="en" data-theme="violeta" data-mode="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>larperRadmin — open-source client for Radmin VPN networks, on Linux and Windows</title>
+<meta name="description" content="An independent, open-source client compatible with Radmin VPN, written in Zig. Joins the real network, reaches official peers through the relay or directly, and runs on Linux and Windows.">
+<link rel="canonical" href="https://rshacudevidro.github.io/larperRadmin/">
+<meta name="theme-color" content="#0d1017">
+<meta property="og:type" content="website">
+<meta property="og:title" content="larperRadmin">
+<meta property="og:description" content="Independent, open-source client compatible with Radmin VPN. Linux and Windows, written in Zig.">
+<meta property="og:url" content="https://rshacudevidro.github.io/larperRadmin/">
+<meta property="og:image" content="https://rshacudevidro.github.io/larperRadmin/assets/icon-512.png">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/icon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icon-256.png">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>
+(function(){var d=document.documentElement,T=['violeta','vidro','floresta','oceano','radar','terminal','grafite'],A={violet:'violeta',glass:'vidro',forest:'floresta',ocean:'oceano',graphite:'grafite'};try{var q=new URLSearchParams(location.search),t=(q.get('theme')||localStorage.getItem('lr-theme')||'').toLowerCase(),m=(q.get('mode')||localStorage.getItem('lr-mode')||'').toLowerCase();t=A[t]||t;if(T.indexOf(t)<0)t='violeta';if(m!=='light'&&m!=='dark')m=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';d.setAttribute('data-theme',t);d.setAttribute('data-mode',m);}catch(e){}})();
+</script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content" data-pt="Pular para o conteúdo">Skip to content</a>
+<div class="backdrop" aria-hidden="true"><canvas id="backdrop-cv"></canvas></div>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="logo" href="#top" aria-label="larperRadmin, top of page">
+      <span class="logo-sq" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="3.3" ry="8"/><path d="M4 12h16"/><circle class="n" cx="12" cy="4" r="1.7"/><circle class="n" cx="20" cy="12" r="1.7"/><circle class="n" cx="15.3" cy="12" r="1.3"/></svg>
+      </span>
+      <span>larperRadmin</span>
+      <small>v0.1.0</small>
+    </a>
+
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="#inside" data-en="Inside" data-pt="Por dentro">Inside</a>
+      <a href="#features" data-en="Features" data-pt="Recursos">Features</a>
+      <a href="#status" data-en="Status" data-pt="Estado">Status</a>
+      <a href="#themes" data-en="Themes" data-pt="Temas">Themes</a>
+      <a href="#shots" data-en="Screens" data-pt="Telas">Screens</a>
+      <a href="#install" data-en="Install" data-pt="Instalar">Install</a>
+    </nav>
+
+    <span class="sp"></span>
+
+    <div class="top-actions">
+      <button type="button" class="pill-btn hide-md" data-open-palette aria-label="Open command palette"><kbd>Ctrl K</kbd></button>
+      <button type="button" class="pill-btn theme" data-next-theme aria-label="Next theme (F2)" title="Next theme (F2)"><span class="tdot" aria-hidden="true"></span><span data-theme-name>Violet</span></button>
+      <button type="button" class="pill-btn ico mode" data-mode-cycle aria-label="Color mode: system" title="Color mode"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+      <button type="button" class="pill-btn" data-lang-toggle lang="pt-BR" aria-label="Mudar para português">PT-BR</button>
+      <a class="pill-btn gh" href="https://github.com/RshaCuDeVidro/larperRadmin" target="_blank" rel="noopener" aria-label="larperRadmin on GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <button type="button" class="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h12"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <span id="top"></span>
+  <!-- HERO + MAPA AO VIVO -->
+  <section class="hero" id="mesh">
+    <div class="wrap">
+      <div class="hero-top">
+        <div>
+          <span class="eyebrow"><i></i><span data-en="Radmin VPN compatible · Zig 0.17 · Linux + Windows" data-pt="Compatível com Radmin VPN · Zig 0.17 · Linux + Windows">Radmin VPN compatible · Zig 0.17 · Linux + Windows</span><b data-en="early days" data-pt="no começo">early days</b></span>
+          <h1 data-en="Your friends' Radmin network, <em>now from Linux.</em>" data-pt="A rede Radmin da galera, <em>agora no Linux.</em>">Your friends' Radmin network, <em>now from Linux.</em></h1>
+        </div>
+        <div class="hero-right">
+          <p class="hero-desc" data-en="<strong>larperRadmin</strong> is an independent, open-source client for Radmin VPN networks. It registers your computer on the real service, joins the same private and public networks as the official app and talks to the same peers, through the relay or directly over TCP and UDP." data-pt="<strong>larperRadmin</strong> é um cliente independente e de código aberto para as redes do Radmin VPN. Ele registra seu computador no serviço de verdade, entra nas mesmas redes privadas e públicas do app oficial e conversa com os mesmos peers, pelo relay ou direto, por TCP e UDP."><strong>larperRadmin</strong> is an independent, open-source client for Radmin VPN networks. It registers your computer on the real service, joins the same private and public networks as the official app and talks to the same peers, through the relay or directly over TCP and UDP.</p>
+          <div class="cta">
+            <a class="btn primary" href="#install" data-en="Install →" data-pt="Instalar →">Install →</a>
+            <a class="btn" href="https://github.com/RshaCuDeVidro/larperRadmin" target="_blank" rel="noopener" data-en="Source on GitHub" data-pt="Código no GitHub">Source on GitHub</a>
+          </div>
+          <div class="fetch-bar">
+            <span class="fetch-os" data-fetch-os>linux</span>
+            <code data-fetch-cmd>curl -fsSL https://raw.githubusercontent.com/RshaCuDeVidro/larperRadmin/main/install.sh | sh</code>
+            <button type="button" class="copy-sm" data-copy-from="[data-fetch-cmd]" data-en="Copy" data-pt="Copiar">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="demo panel" id="demo">
+        <div class="demo-bar">
+          <div class="demo-title">
+            <b data-en="Network map" data-pt="Mapa da rede">Network map</b>
+            <span data-mesh-meta>7 peers · 5 direct · 2 relay</span>
+          </div>
+          <div class="demo-actions">
+            <button type="button" class="dbtn" id="mesh-join">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 17l5-5-5-5M15 12H3M15 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/></svg>
+              <span data-join-label data-en="Peer joins" data-pt="Alguém entra">Peer joins</span>
+            </button>
+            <button type="button" class="dbtn" id="mesh-file">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+              <span data-en="Incoming file" data-pt="Receber arquivo">Incoming file</span>
+            </button>
+          </div>
+        </div>
+        <div class="demo-body">
+          <div class="demo-map">
+            <canvas id="mesh-cv" role="img" aria-label="Animated sketch of a network map: you in the center, peers connected directly in green or through the relay in amber." data-al-en="Animated sketch of a network map: you in the center, peers connected directly in green or through the relay in amber." data-al-pt="Esboço animado de um mapa da rede: você no centro, peers ligados direto em verde ou pelo relay em âmbar."></canvas>
+            <div class="legend" aria-hidden="true">
+              <span><i></i><span data-en="direct" data-pt="direto">direct</span></span>
+              <span><i class="r"></i>relay</span>
+              <span><i class="o"></i><span data-en="offer" data-pt="oferta">offer</span></span>
+            </div>
+            <div class="filecard" id="filecard" role="group" aria-label="Incoming file" hidden>
+              <span class="fc-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span>
+              <span class="fc-name" data-fc-name>mundo-survival.zip</span>
+              <span class="fc-sub" data-fc-sub role="status">bruno-desktop wants to send you this · 16.4 MB</span>
+              <span class="fc-bar" data-fc-bar hidden><i></i></span>
+              <span class="fc-act" data-fc-act>
+                <button type="button" class="dbtn" data-fc-decline data-en="Decline" data-pt="Recusar">Decline</button>
+                <button type="button" class="dbtn acc" data-fc-accept data-en="Accept" data-pt="Aceitar">Accept</button>
+              </span>
+            </div>
+          </div>
+          <aside class="demo-side" aria-label="Peers">
+            <div class="side-head">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              <span>lan-party-2026</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+              <span class="sp"></span>
+              <span class="cnt" data-mesh-count>7/8</span>
+            </div>
+            <ul class="peer-list" id="mesh-list"></ul>
+            <div class="feed-h" data-en="Activity" data-pt="Atividade">Activity</div>
+            <ul class="feed" id="mesh-feed" aria-live="polite"></ul>
+          </aside>
+        </div>
+        <div class="demo-foot">
+          <span class="ok-dot" aria-hidden="true"></span>
+          <b data-en="Connected" data-pt="Conectado">Connected</b>
+          <span data-en="41 ms to the server" data-pt="41 ms até o servidor">41 ms to the server</span>
+          <span class="sp"></span>
+          <span class="rate" data-mesh-rate hidden></span>
+          <span data-mesh-online>7 of 8 online</span>
+        </div>
+      </div>
+      <p class="demo-note" data-en="A JavaScript sketch of the app's Activity map, with sample peers and made-up numbers. Click a peer, or pick one in the list, to ping it." data-pt="Um esboço em JavaScript do mapa da aba Atividade, com peers de exemplo e números inventados. Clique num peer, ou escolha um na lista, para pingar.">A JavaScript sketch of the app's Activity map, with sample peers and made-up numbers. Click a peer, or pick one in the list, to ping it.</p>
+
+      <div class="metrics">
+        <div class="m-card">
+          <span data-en="Official peer, direct UDP" data-pt="Peer oficial, UDP direto">Official peer, direct UDP</span>
+          <strong>~42 ms</strong>
+          <small data-en="An official Windows client, peer to peer. Through the relay: ~56 ms" data-pt="Um cliente oficial do Windows, peer a peer. Pelo relay: ~56 ms">An official Windows client, peer to peer. Through the relay: ~56 ms</small>
+        </div>
+        <div class="m-card">
+          <span data-en="Paths to a peer" data-pt="Caminhos até um peer">Paths to a peer</span>
+          <strong>3</strong>
+          <small data-en="Relay over TCP, direct TCP and direct UDP" data-pt="Relay por TCP, TCP direto e UDP direto">Relay over TCP, direct TCP and direct UDP</small>
+        </div>
+        <div class="m-card">
+          <span data-en="Programs" data-pt="Programas">Programs</span>
+          <strong>2</strong>
+          <small data-en="The <code>larperd</code> engine and the <code>larper-gui</code> window" data-pt="O motor <code>larperd</code> e a janela <code>larper-gui</code>">The <code>larperd</code> engine and the <code>larper-gui</code> window</small>
+        </div>
+        <div class="m-card">
+          <span data-en="Themes" data-pt="Temas">Themes</span>
+          <strong>7 × 2</strong>
+          <small data-en="Each in dark and light. This page wears them too" data-pt="Cada um no escuro e no claro. Esta página veste todos">Each in dark and light. This page wears them too</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR DENTRO -->
+  <section class="sect" id="inside">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <span class="kicker"><i></i><span data-en="01 · Inside" data-pt="01 · Por dentro">01 · Inside</span></span>
+          <h2 data-en="Two programs. <em>One local socket.</em>" data-pt="Dois programas. <em>Um socket local.</em>">Two programs. <em>One local socket.</em></h2>
+        </div>
+        <p class="sect-sub" data-en="The engine does all the network work and holds the permissions. It has no GUI dependency and runs on its own as a service. The window has no special privileges: it talks to the engine over a local socket." data-pt="O motor faz todo o trabalho de rede e guarda as permissões. Ele não depende de interface gráfica e roda sozinho como serviço. A janela não tem privilégio nenhum: conversa com o motor por um socket local.">The engine does all the network work and holds the permissions. It has no GUI dependency and runs on its own as a service. The window has no special privileges: it talks to the engine over a local socket.</p>
+      </div>
+
+      <div class="arch">
+        <div class="arch-node">
+          <div class="arch-top"><code>larper-gui</code><span class="lic">GPL-3.0</span></div>
+          <h3 data-en="The window" data-pt="A janela">The window</h3>
+          <p data-en="Native, built with LarperKit. Draws the state it gets from the engine and sends your commands back." data-pt="Nativa, feita com o LarperKit. Desenha o estado que recebe do motor e devolve os seus comandos.">Native, built with LarperKit. Draws the state it gets from the engine and sends your commands back.</p>
+          <div class="tags"><span>SDL3</span><span>Dear ImGui</span><span data-en="KDL themes" data-pt="temas KDL">KDL themes</span></div>
+        </div>
+        <div class="arch-link" aria-hidden="true">
+          <i class="pk"></i><i class="pk b"></i>
+          <b data-en="local socket" data-pt="socket local">local socket</b>
+          <span data-en="state · commands" data-pt="estado · comandos">state · commands</span>
+        </div>
+        <div class="arch-node core">
+          <div class="arch-top"><code>larperd</code><span class="lic">MIT</span></div>
+          <h3 data-en="The engine" data-pt="O motor">The engine</h3>
+          <p data-en="Keeps the session with the service, joins networks, opens the channels to each peer and runs the virtual network interface." data-pt="Mantém a sessão com o serviço, entra nas redes, abre os canais com cada peer e cuida da interface de rede virtual.">Keeps the session with the service, joins networks, opens the channels to each peer and runs the virtual network interface.</p>
+          <div class="tags"><span>TAP · Linux</span><span>Wintun · Windows</span><span data-en="no GUI deps" data-pt="sem interface gráfica">no GUI deps</span></div>
+        </div>
+        <div class="arch-link net" aria-hidden="true">
+          <i class="pk"></i><i class="pk b"></i>
+          <b>relay TCP</b>
+          <span data-en="direct TCP · UDP" data-pt="TCP · UDP direto">direct TCP · UDP</span>
+        </div>
+        <div class="arch-node">
+          <div class="arch-top"><code>26.x.x.x</code></div>
+          <h3 data-en="The Radmin VPN network" data-pt="A rede do Radmin VPN">The Radmin VPN network</h3>
+          <p data-en="The official servers and every peer on it: friends on the official app and other larperRadmin users alike." data-pt="Os servidores oficiais e todos os peers nela: a galera no app oficial e outros usuários do larperRadmin, tanto faz.">The official servers and every peer on it: friends on the official app and other larperRadmin users alike.</p>
+          <div class="tags"><span data-en="private networks" data-pt="redes privadas">private networks</span><span data-en="public lobbies" data-pt="redes públicas">public lobbies</span></div>
+        </div>
+      </div>
+
+      <div class="trio">
+        <div class="st-card">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span data-en="Real network, real peers" data-pt="Rede de verdade, peers de verdade">Real network, real peers</span></h3>
+          <p data-en="It registers the computer, then joins, creates and leaves private and public networks on the official service. Friends on the official app show up as normal peers." data-pt="Registra o computador e depois entra, cria e sai de redes privadas e públicas no serviço oficial. Quem usa o app oficial aparece como um peer qualquer.">It registers the computer, then joins, creates and leaves private and public networks on the official service. Friends on the official app show up as normal peers.</p>
+        </div>
+        <div class="st-card">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><span data-en="Direct when it can, relay when it can't" data-pt="Direto quando dá, relay quando não dá">Direct when it can, relay when it can't</span></h3>
+          <p data-en="Peers talk over direct TCP or direct UDP. When there's no direct path, traffic goes through the service's TCP relay instead." data-pt="Os peers conversam por TCP direto ou UDP direto. Quando não tem caminho direto, o tráfego passa pelo relay TCP do serviço.">Peers talk over direct TCP or direct UDP. When there's no direct path, traffic goes through the service's TCP relay instead.</p>
+        </div>
+        <div class="st-card">
+          <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z"/><path d="M7 11.5v3M5.5 13h3M16 12h.01M18 14h.01"/></svg><span data-en="Games see a LAN" data-pt="Os jogos enxergam uma LAN">Games see a LAN</span></h3>
+          <p data-en="A virtual interface carries your 26.x address. Broadcast and multicast go through it too, so games can find each other like on a real LAN." data-pt="Uma interface virtual leva o seu IP 26.x. Broadcast e multicast passam por ela também, então os jogos se encontram como numa LAN de verdade.">A virtual interface carries your 26.x address. Broadcast and multicast go through it too, so games can find each other like on a real LAN.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS -->
+  <section class="sect" id="features">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <span class="kicker"><i></i><span data-en="02 · Features" data-pt="02 · Recursos">02 · Features</span></span>
+          <h2 data-en="Built for game night, <em>not for a slide deck.</em>" data-pt="Feito pra noite de jogo, <em>não pra slide.</em>">Built for game night, <em>not for a slide deck.</em></h2>
+        </div>
+        <p class="sect-sub" data-en="What it does today. No roadmap promises on this list." data-pt="O que ele faz hoje. Nenhuma promessa de roadmap nesta lista.">What it does today. No roadmap promises on this list.</p>
+      </div>
+
+      <div class="chips" role="group" aria-label="Filter features">
+        <button type="button" class="chip" data-feat-cat="all" aria-pressed="true" data-en="All" data-pt="Tudo">All</button>
+        <button type="button" class="chip" data-feat-cat="net" aria-pressed="false" data-en="Networks" data-pt="Redes">Networks</button>
+        <button type="button" class="chip" data-feat-cat="play" aria-pressed="false" data-en="Playing" data-pt="Jogando">Playing</button>
+        <button type="button" class="chip" data-feat-cat="files" aria-pressed="false" data-en="Files" data-pt="Arquivos">Files</button>
+        <button type="button" class="chip" data-feat-cat="safe" aria-pressed="false" data-en="Privacy" data-pt="Privacidade">Privacy</button>
+        <button type="button" class="chip" data-feat-cat="comfort" aria-pressed="false" data-en="Comfort" data-pt="Conforto">Comfort</button>
+      </div>
+
+      <div class="feat-grid">
+        <article class="feat" data-cat="net">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="1.6"/></svg></span><h3 data-en="Network list" data-pt="Lista de redes">Network list</h3></div>
+          <p data-en="Every network and peer with its state: direct, relay, no tunnel or offline, plus live latency. Search by name or IP and hide who's offline." data-pt="Cada rede e cada peer com o estado dele: direto, relay, sem túnel ou offline, com a latência ao vivo. Busque por nome ou IP e esconda quem está offline.">Every network and peer with its state: direct, relay, no tunnel or offline, plus live latency. Search by name or IP and hide who's offline.</p>
+        </article>
+        <article class="feat wide" data-cat="files">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9 14l3 3 3-3"/></svg></span><h3 data-en="File transfer between two larperRadmin users" data-pt="Arquivos entre dois larperRadmin">File transfer between two larperRadmin users</h3></div>
+          <p data-en="Pick a file with the system dialog or drag it onto a peer. Nothing lands without a yes on the other side, and nothing gets overwritten." data-pt="Escolha o arquivo pelo seletor do sistema ou arraste em cima do peer. Nada chega sem um sim do outro lado, e nada é sobrescrito.">Pick a file with the system dialog or drag it onto a peer. Nothing lands without a yes on the other side, and nothing gets overwritten.</p>
+          <div class="steps">
+            <span data-en="<b>1</b> receiver accepts or declines" data-pt="<b>1</b> quem recebe aceita ou recusa"><b>1</b> receiver accepts or declines</span>
+            <span data-en="<b>2</b> written to a <code>.part</code>" data-pt="<b>2</b> gravado num <code>.part</code>"><b>2</b> written to a <code>.part</code></span>
+            <span data-en="<b>3</b> checked with CRC32" data-pt="<b>3</b> conferido por CRC32"><b>3</b> checked with CRC32</span>
+            <span data-en="<b>4</b> delivery receipt comes back" data-pt="<b>4</b> o recibo de entrega volta"><b>4</b> delivery receipt comes back</span>
+          </div>
+        </article>
+        <article class="feat" data-cat="net">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 8l4 4 5-7 5 7 4-4-2 11H5z"/></svg></span><h3 data-en="Manage your networks" data-pt="Gerencie suas redes">Manage your networks</h3></div>
+          <p data-en="Right-click to kick someone, make or remove an admin, delete the network, keep an allowlist or let a guest in for 2 hours." data-pt="Botão direito para expulsar alguém, dar ou tirar admin, excluir a rede, manter uma lista de permitidos ou liberar um convidado por 2 horas.">Right-click to kick someone, make or remove an admin, delete the network, keep an allowlist or let a guest in for 2 hours.</p>
+        </article>
+        <article class="feat" data-cat="net">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span><h3 data-en="Public lobby search" data-pt="Busca de redes públicas">Public lobby search</h3></div>
+          <p data-en="Find public networks right from the join dialog, page by page." data-pt="Ache redes públicas direto no diálogo de entrar, página por página.">Find public networks right from the join dialog, page by page.</p>
+        </article>
+        <article class="feat" data-cat="net">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2"/></svg></span><h3 data-en="QR invites" data-pt="Convite com QR">QR invites</h3></div>
+          <p data-en="Right-click a network to get an invite with a QR code, ready to share." data-pt="Botão direito na rede e sai um convite com QR code, pronto pra mandar.">Right-click a network to get an invite with a QR code, ready to share.</p>
+        </article>
+        <article class="feat" data-cat="net">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg></span><h3 data-en="Nicknames and favorites" data-pt="Apelidos e favoritos">Nicknames and favorites</h3></div>
+          <p data-en="Give peers your own nicknames and star your friends. Both live only on your computer." data-pt="Dê seus próprios apelidos aos peers e marque os amigos com estrela. Os dois ficam só no seu computador.">Give peers your own nicknames and star your friends. Both live only on your computer.</p>
+        </article>
+        <article class="feat" data-cat="net">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></svg></span><h3 data-en="Magic DNS" data-pt="DNS mágico">Magic DNS</h3><span class="os">linux · win</span></div>
+          <p data-en="Reach peers as <code>name.larper</code>. Linux through systemd-resolved, after a one-time polkit permission; Windows through NRPT." data-pt="Chame os peers de <code>nome.larper</code>. No Linux pelo systemd-resolved, com uma permissão do polkit uma vez só; no Windows pelo NRPT.">Reach peers as <code>name.larper</code>. Linux through systemd-resolved, after a one-time polkit permission; Windows through NRPT.</p>
+        </article>
+        <article class="feat" data-cat="play">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.4 1.8L15 14H9l-1.6 1.8A3 3 0 0 1 2 14v-1a4 4 0 0 1 4-4z"/><path d="M7 11.5v3M5.5 13h3M16 12h.01M18 14h.01"/></svg></span><h3 data-en="LAN game discovery" data-pt="Jogos achando a LAN">LAN game discovery</h3></div>
+          <p data-en="Broadcast and multicast travel over the virtual interface (TAP on Linux, Wintun on Windows), so games that scan the LAN find each other." data-pt="Broadcast e multicast passam pela interface virtual (TAP no Linux, Wintun no Windows), então os jogos que procuram na LAN se acham.">Broadcast and multicast travel over the virtual interface (TAP on Linux, Wintun on Windows), so games that scan the LAN find each other.</p>
+        </article>
+        <article class="feat" data-cat="play">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg></span><h3 data-en="Game server detection" data-pt="Servidores de jogo na rede">Game server detection</h3></div>
+          <p data-en="Spots Minecraft servers on your networks, Java and Bedrock, so the address is one click away." data-pt="Detecta servidores de Minecraft nas suas redes, Java e Bedrock, e o endereço fica a um clique.">Spots Minecraft servers on your networks, Java and Bedrock, so the address is one click away.</p>
+        </article>
+        <article class="feat" data-cat="play">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><rect x="12" y="11" width="7" height="6" rx="1"/></svg></span><h3>Mini-HUD</h3></div>
+          <p data-en="<kbd>Ctrl M</kbd> turns the window into a small always-on-top game mode: favorites, connected peers and LAN servers, live ping, one-click copy. On Wayland, staying on top may need a compositor rule." data-pt="<kbd>Ctrl M</kbd> vira a janela num modo jogo pequeno e sempre por cima: favoritos, peers conectados e servidores da LAN, ping ao vivo, cópia num clique. No Wayland, ficar por cima pode pedir uma regra do compositor."><kbd>Ctrl M</kbd> turns the window into a small always-on-top game mode: favorites, connected peers and LAN servers, live ping, one-click copy. On Wayland, staying on top may need a compositor rule.</p>
+        </article>
+        <article class="feat" data-cat="play">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 17h4l3-10 4 14 3-8h4"/></svg></span><h3 data-en="DSCP priority" data-pt="Prioridade DSCP">DSCP priority</h3><span class="os">linux</span></div>
+          <p data-en="Marks the tunnel's traffic as Expedited Forwarding, so routers that honor DSCP can keep the game ahead of a big download." data-pt="Marca o tráfego dos túneis como Expedited Forwarding, então roteadores que respeitam DSCP deixam o jogo na frente do download pesado.">Marks the tunnel's traffic as Expedited Forwarding, so routers that honor DSCP can keep the game ahead of a big download.</p>
+        </article>
+        <article class="feat" data-cat="play">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.5"/><circle cx="5" cy="6" r="1.8"/><circle cx="19" cy="6" r="1.8"/><circle cx="6" cy="19" r="1.8"/><circle cx="18" cy="18" r="1.8"/><path d="M10.2 10.5 6.4 7.2M13.8 10.5l3.8-3.3M10.4 14l-3.2 3.6M13.8 13.8l2.8 2.8"/></svg></span><h3 data-en="Activity tab" data-pt="Aba Atividade">Activity tab</h3></div>
+          <p data-en="A live force-directed map of who you're connected to and how, next to a feed of who joined, left or went direct. The map up top is a sketch of it." data-pt="Um mapa vivo, por forças, de com quem você está conectado e por onde, junto de um histórico de quem entrou, saiu ou ficou direto. O mapa lá em cima é um esboço dele.">A live force-directed map of who you're connected to and how, next to a feed of who joined, left or went direct. The map up top is a sketch of it.</p>
+        </article>
+        <article class="feat" data-cat="safe">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.2-3 7.4-7 9-4-1.6-7-4.8-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3 data-en="Public-network shield" data-pt="Escudo para redes públicas">Public-network shield</h3></div>
+          <p data-en="An inbound firewall for peers you only share public lobbies with. Their file offers get refused too." data-pt="Um firewall de entrada para quem só divide redes públicas com você. As ofertas de arquivo dessa galera também são recusadas.">An inbound firewall for peers you only share public lobbies with. Their file offers get refused too.</p>
+        </article>
+        <article class="feat" data-cat="safe">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span><h3 data-en="Encrypted identity backup" data-pt="Backup cifrado da identidade">Encrypted identity backup</h3></div>
+          <p data-en="Export your identity under a password (Argon2id + AES-256-GCM) and bring it to another PC or a fresh install." data-pt="Exporte sua identidade protegida por senha (Argon2id + AES-256-GCM) e leve para outro PC ou para uma instalação nova.">Export your identity under a password (Argon2id + AES-256-GCM) and bring it to another PC or a fresh install.</p>
+        </article>
+        <article class="feat" data-cat="safe">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><h3 data-en="Web panel for your phone" data-pt="Painel web pro celular">Web panel for your phone</h3></div>
+          <p data-en="Optional and off by default: a local page you open on your phone. LAN-only, with an access key." data-pt="Opcional e desligado por padrão: uma página local para abrir no celular. Só na LAN, com chave de acesso.">Optional and off by default: a local page you open on your phone. LAN-only, with an access key.</p>
+        </article>
+        <article class="feat" data-cat="comfort">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 13h4l2 3h4l2-3h4"/><path d="M4 13l2-8h12l2 8v6H4z"/></svg></span><h3 data-en="Tray and background" data-pt="Bandeja e segundo plano">Tray and background</h3></div>
+          <p data-en="Close to the tray, hide to the background with <kbd>Ctrl H</kbd> or start minimized. The engine keeps going either way." data-pt="Feche para a bandeja, mande para o segundo plano com <kbd>Ctrl H</kbd> ou abra minimizado. O motor continua rodando do mesmo jeito.">Close to the tray, hide to the background with <kbd>Ctrl H</kbd> or start minimized. The engine keeps going either way.</p>
+        </article>
+        <article class="feat" data-cat="comfort">
+          <div class="feat-top"><span class="feat-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0 0 18c1.1 0 1.6-.8 1.6-1.6 0-.5-.2-.9-.5-1.2-.3-.4-.5-.8-.5-1.2 0-.9.7-1.6 1.6-1.6H16a5 5 0 0 0 5-5c0-4.1-4-7.4-9-7.4z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span><h3 data-en="Themes and languages" data-pt="Temas e idiomas">Themes and languages</h3></div>
+          <p data-en="Seven themes, each in dark and light, in English or Portuguese. Press <kbd>F2</kbd> to try them on this page." data-pt="Sete temas, cada um no escuro e no claro, em português ou inglês. Aperte <kbd>F2</kbd> para testar nesta página.">Seven themes, each in dark and light, in English or Portuguese. Press <kbd>F2</kbd> to try them on this page.</p>
+        </article>
+      </div>
+
+      <div class="keys" aria-label="Keyboard shortcuts">
+        <span><b data-en="Keyboard:" data-pt="Teclado:">Keyboard:</b></span>
+        <span><kbd>Ctrl F</kbd> <span data-en="search" data-pt="buscar">search</span></span>
+        <span><kbd>Ctrl J</kbd> <span data-en="join" data-pt="entrar">join</span></span>
+        <span><kbd>Ctrl N</kbd> <span data-en="create" data-pt="criar">create</span></span>
+        <span><kbd>Ctrl P</kbd> ping</span>
+        <span><kbd>Ctrl C</kbd> <span data-en="copy IP" data-pt="copiar IP">copy IP</span></span>
+        <span><kbd>Ctrl M</kbd> Mini-HUD</span>
+        <span><kbd>Ctrl H</kbd> <span data-en="hide" data-pt="esconder">hide</span></span>
+        <span><kbd>Ctrl 1</kbd>–<kbd>3</kbd> <span data-en="tabs" data-pt="abas">tabs</span></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ESTADO -->
+  <section class="sect" id="status">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <span class="kicker"><i></i><span data-en="03 · Status" data-pt="03 · Estado">03 · Status</span></span>
+          <h2 data-en="Early days. <em>Here's what's tested.</em>" data-pt="Está no começo. <em>Isto é o que foi testado.</em>">Early days. <em>Here's what's tested.</em></h2>
+        </div>
+        <p class="sect-sub" data-en="No marketing here: if something hasn't been tested, this list says so." data-pt="Sem enrolação: se algo não foi testado, esta lista fala.">No marketing here: if something hasn't been tested, this list says so.</p>
+      </div>
+
+      <div class="status">
+        <div class="panel">
+          <ul class="st-list">
+            <li><span class="st-ico ok" aria-hidden="true">✓</span><div><b data-en="Registering the computer" data-pt="Registrar o computador">Registering the computer</b><span data-en="Tested against the official service." data-pt="Testado no serviço oficial.">Tested against the official service.</span></div></li>
+            <li><span class="st-ico ok" aria-hidden="true">✓</span><div><b data-en="Joining a network" data-pt="Entrar numa rede">Joining a network</b><span data-en="Tested against the official service." data-pt="Testado no serviço oficial.">Tested against the official service.</span></div></li>
+            <li><span class="st-ico ok" aria-hidden="true">✓</span><div><b data-en="Reaching an official Windows client through the relay" data-pt="Falar com um cliente oficial do Windows pelo relay">Reaching an official Windows client through the relay</b><span data-en="Ping works, at about 56 ms." data-pt="O ping funciona, com uns 56 ms.">Ping works, at about 56 ms.</span></div></li>
+            <li><span class="st-ico ok" aria-hidden="true">✓</span><div><b data-en="Direct UDP with an official Windows client" data-pt="UDP direto com um cliente oficial do Windows">Direct UDP with an official Windows client</b><span data-en="Peer to peer, no relay in the middle, at about 42 ms." data-pt="Peer a peer, sem relay no meio, com uns 42 ms.">Peer to peer, no relay in the middle, at about 42 ms.</span></div></li>
+            <li><span class="st-ico ok" aria-hidden="true">✓</span><div><b data-en="Magic DNS on Linux" data-pt="DNS mágico no Linux">Magic DNS on Linux</b><span data-en="<code>ping friend.larper</code> resolved to the friend's 26.x address and got replies." data-pt="<code>ping amigo.larper</code> resolveu para o IP 26.x do amigo e teve resposta."><code>ping friend.larper</code> resolved to the friend's 26.x address and got replies.</span></div></li>
+            <li><span class="st-ico half" aria-hidden="true">◑</span><div><b data-en="Direct TCP and UES" data-pt="TCP direto e UES">Direct TCP and UES</b><span data-en="Tested in loopback only so far, not yet with a real peer." data-pt="Por enquanto testados só em loopback, ainda não com um peer de verdade.">Tested in loopback only so far, not yet with a real peer.</span></div></li>
+            <li><span class="st-ico no" aria-hidden="true">?</span><div><b>Windows</b><span data-en="The build compiles, but it hasn't run on a real Windows machine yet." data-pt="O build compila, mas ainda não rodou numa máquina Windows de verdade.">The build compiles, but it hasn't run on a real Windows machine yet.</span></div></li>
+            <li><span class="st-ico x" aria-hidden="true">✕</span><div><b>Chat</b><span data-en="Not there. Radmin's chat format is unknown." data-pt="Não tem. O formato do chat do Radmin é desconhecido.">Not there. Radmin's chat format is unknown.</span></div></li>
+          </ul>
+          <div class="st-legend">
+            <span><i style="background:var(--online)"></i><span data-en="tested for real" data-pt="testado de verdade">tested for real</span></span>
+            <span><i style="background:var(--idle)"></i><span data-en="loopback only" data-pt="só em loopback">loopback only</span></span>
+            <span><i style="background:var(--faint)"></i><span data-en="not tested yet" data-pt="ainda sem teste">not tested yet</span></span>
+            <span><i style="background:var(--danger)"></i><span data-en="not there" data-pt="não tem">not there</span></span>
+          </div>
+        </div>
+        <div class="faqs">
+          <div class="faq">
+            <h3 data-en="Do my friends need larperRadmin too?" data-pt="A galera precisa do larperRadmin também?">Do my friends need larperRadmin too?</h3>
+            <p data-en="No. It joins the real Radmin VPN network, so they can keep the official app. Only file transfer needs larperRadmin on both ends." data-pt="Não. Ele entra na rede de verdade do Radmin VPN, então eles podem continuar no app oficial. Só a transferência de arquivo precisa do larperRadmin dos dois lados.">No. It joins the real Radmin VPN network, so they can keep the official app. Only file transfer needs larperRadmin on both ends.</p>
+          </div>
+          <div class="faq">
+            <h3 data-en="Is it official?" data-pt="É oficial?">Is it official?</h3>
+            <p data-en="No. It's an independent project, not affiliated with Famatech, and it doesn't ship any Famatech code or binaries." data-pt="Não. É um projeto independente, sem ligação com a Famatech, e não distribui nenhum código ou binário da Famatech.">No. It's an independent project, not affiliated with Famatech, and it doesn't ship any Famatech code or binaries.</p>
+          </div>
+          <div class="faq">
+            <h3 data-en="Found a bug?" data-pt="Achou um bug?">Found a bug?</h3>
+            <p data-en="Likely, at this stage. <a href=&quot;https://github.com/RshaCuDeVidro/larperRadmin/issues&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Open an issue</a> with what you tried and what happened." data-pt="Nessa fase, é bem provável. <a href=&quot;https://github.com/RshaCuDeVidro/larperRadmin/issues&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>Abre uma issue</a> contando o que você tentou e o que aconteceu.">Likely, at this stage. <a href="https://github.com/RshaCuDeVidro/larperRadmin/issues" target="_blank" rel="noopener">Open an issue</a> with what you tried and what happened.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEMAS -->
+  <section class="sect" id="themes">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <span class="kicker"><i></i><span data-en="04 · Themes" data-pt="04 · Temas">04 · Themes</span></span>
+          <h2 data-en="Seven themes. <em>This page wears them too.</em>" data-pt="Sete temas. <em>Esta página veste todos.</em>">Seven themes. <em>This page wears them too.</em></h2>
+        </div>
+        <p class="sect-sub" data-en="These are the app's real palettes, taken from its theme files. Pick one, or press <kbd>F2</kbd>, and the whole page switches, in dark or light." data-pt="São as paletas de verdade do app, tiradas dos arquivos de tema. Escolha um, ou aperte <kbd>F2</kbd>, e a página inteira troca, no escuro ou no claro.">These are the app's real palettes, taken from its theme files. Pick one, or press <kbd>F2</kbd>, and the whole page switches, in dark or light.</p>
+      </div>
+
+      <div class="theme-grid" role="radiogroup" aria-label="Theme">
+        <button type="button" class="theme-card" role="radio" aria-checked="true" data-theme-pick="violeta">
+          <span class="tp" data-theme="violeta" aria-hidden="true"><span class="tp-top"><i></i><b></b></span><span class="tp-l"><i></i><i></i><i></i><i></i></span><span class="tp-r"><span class="a"></span><span class="t"></span><span class="b"></span></span></span>
+          <span class="tc-name" data-en="Violet" data-pt="Violeta">Violet</span>
+          <span class="tc-sub" data-en="The default, with a soft aurora" data-pt="O padrão, com uma aurora suave">The default, with a soft aurora</span>
+        </button>
+        <button type="button" class="theme-card" role="radio" aria-checked="false" data-theme-pick="vidro">
+          <span class="tp" data-theme="vidro" aria-hidden="true"><span class="tp-top"><i></i><b></b></span><span class="tp-l"><i></i><i></i><i></i><i></i></span><span class="tp-r"><span class="a"></span><span class="t"></span><span class="b"></span></span></span>
+          <span class="tc-name" data-en="Glass" data-pt="Vidro">Glass</span>
+          <span class="tc-sub" data-en="Translucent, tinted by your wallpaper" data-pt="Translúcido, tingido pelo wallpaper">Translucent, tinted by your wallpaper</span>
+        </button>
+        <button type="button" class="theme-card" role="radio" aria-checked="false" data-theme-pick="floresta">
+          <span class="tp" data-theme="floresta" aria-hidden="true"><span class="tp-top"><i></i><b></b></span><span class="tp-l"><i></i><i></i><i></i><i></i></span><span class="tp-r"><span class="a"></span><span class="t"></span><span class="b"></span></span></span>
+          <span class="tc-name" data-en="Forest" data-pt="Floresta">Forest</span>
+          <span class="tc-sub" data-en="Green, over contour lines" data-pt="Verde, sobre curvas de nível">Green, over contour lines</span>
+        </button>
+        <button type="button" class="theme-card" role="radio" aria-checked="false" data-theme-pick="oceano">
+          <span class="tp" data-theme="oceano" aria-hidden="true"><span class="tp-top"><i></i><b></b></span><span class="tp-l"><i></i><i></i><i></i><i></i></span><span class="tp-r"><span class="a"></span><span class="t"></span><span class="b"></span></span></span>
+          <span class="tc-name" data-en="Ocean" data-pt="Oceano">Ocean</span>
+          <span class="tc-sub" data-en="Blue, with slow waves" data-pt="Azul, com ondas lentas">Blue, with slow waves</span>
+        </button>
+        <button type="button" class="theme-card" role="radio" aria-checked="false" data-theme-pick="radar">
+          <span class="tp" data-theme="radar" aria-hidden="true"><span class="tp-top"><i></i><b></b></span><span class="tp-l"><i></i><i></i><i></i><i></i></span><span class="tp-r"><span class="a"></span><span class="t"></span><span class="b"></span></span></span>
+          <span class="tc-name">Radar</span>
+          <span class="tc-sub" data-en="Amber, with radar rings" data-pt="Âmbar, com anéis de radar">Amber, with radar rings</span>
+        </button>
+        <button type="button" class="theme-card" role="radio" aria-checked="false" data-theme-pick="terminal">
+          <span class="tp" data-theme="terminal" aria-hidden="true"><span class="tp-top"><i></i><b></b></span><span class="tp-l"><i></i><i></i><i></i><i></i></span><span class="tp-r"><span class="a"></span><span class="t"></span><span class="b"></span></span></span>
+          <span class="tc-name">Terminal</span>
+          <span class="tc-sub" data-en="Monospace phosphor, square corners" data-pt="Fósforo monoespaçado, cantos retos">Monospace phosphor, square corners</span>
+        </button>
+        <button type="button" class="theme-card" role="radio" aria-checked="false" data-theme-pick="grafite">
+          <span class="tp" data-theme="grafite" aria-hidden="true"><span class="tp-top"><i></i><b></b></span><span class="tp-l"><i></i><i></i><i></i><i></i></span><span class="tp-r"><span class="a"></span><span class="t"></span><span class="b"></span></span></span>
+          <span class="tc-name" data-en="Graphite" data-pt="Grafite">Graphite</span>
+          <span class="tc-sub" data-en="No color, just gray" data-pt="Sem cor, só cinza">No color, just gray</span>
+        </button>
+      </div>
+
+      <div class="theme-tools">
+        <div class="mode-seg" role="radiogroup" aria-label="Color mode">
+          <button type="button" role="radio" aria-checked="false" data-mode-pick="dark" data-en="Dark" data-pt="Escuro">Dark</button>
+          <button type="button" role="radio" aria-checked="false" data-mode-pick="light" data-en="Light" data-pt="Claro">Light</button>
+          <button type="button" role="radio" aria-checked="true" data-mode-pick="system" data-en="System" data-pt="Sistema">System</button>
+        </div>
+        <p class="theme-note" data-en="On this page, Glass sits on a sample wallpaper. In the app, the window is see-through: your compositor blurs your real wallpaper and pywal colors tint the glass." data-pt="Nesta página, o Vidro fica sobre um wallpaper de exemplo. No app, a janela é transparente: o compositor desfoca o seu wallpaper de verdade e as cores do pywal tingem o vidro.">On this page, Glass sits on a sample wallpaper. In the app, the window is see-through: your compositor blurs your real wallpaper and pywal colors tint the glass.</p>
+      </div>
+
+      <div class="theme-row">
+        <div>
+          <div class="curtain" style="--pos:52%" role="slider" tabindex="0" aria-label="Compare dark and light mode" aria-valuemin="0" aria-valuemax="100" aria-valuenow="52" data-al-en="Compare dark and light mode" data-al-pt="Comparar modo escuro e claro">
+            <img src="images/networks-en.png" alt="larperRadmin in the Violet theme, dark mode" data-alt-en="larperRadmin in the Violet theme, dark mode" data-alt-pt="larperRadmin no tema Violeta, modo escuro" width="1180" height="760" loading="lazy" decoding="async">
+            <img class="over" src="images/light-en.png" alt="larperRadmin in the Violet theme, light mode" data-alt-en="larperRadmin in the Violet theme, light mode" data-alt-pt="larperRadmin no tema Violeta, modo claro" width="1180" height="760" loading="lazy" decoding="async">
+            <span class="curtain-lbl l" data-en="violet · dark" data-pt="violeta · escuro">violet · dark</span>
+            <span class="curtain-lbl r" data-en="violet · light" data-pt="violeta · claro">violet · light</span>
+            <span class="curtain-bar"></span>
+            <span class="curtain-knob" aria-hidden="true">↔</span>
+          </div>
+        </div>
+        <div class="theme-shots">
+          <figure class="shot"><button type="button" data-lightbox data-lb-en="Glass theme" data-lb-pt="Tema Vidro"><img src="images/theme-vidro.png" alt="The Glass theme" data-alt-en="The Glass theme" data-alt-pt="O tema Vidro" width="1180" height="760" loading="lazy" decoding="async"></button><figcaption data-en="<b>Glass</b>" data-pt="<b>Vidro</b>"><b>Glass</b></figcaption></figure>
+          <figure class="shot"><button type="button" data-lightbox data-lb-en="Terminal theme" data-lb-pt="Tema Terminal"><img src="images/theme-terminal.png" alt="The Terminal theme" data-alt-en="The Terminal theme" data-alt-pt="O tema Terminal" width="1180" height="760" loading="lazy" decoding="async"></button><figcaption><b>Terminal</b></figcaption></figure>
+          <figure class="shot"><button type="button" data-lightbox data-lb-en="Radar theme" data-lb-pt="Tema Radar"><img src="images/theme-radar.png" alt="The Radar theme" data-alt-en="The Radar theme" data-alt-pt="O tema Radar" width="1180" height="760" loading="lazy" decoding="async"></button><figcaption><b>Radar</b></figcaption></figure>
+          <figure class="shot"><button type="button" data-lightbox data-lb-en="Forest theme" data-lb-pt="Tema Floresta"><img src="images/theme-floresta.png" alt="The Forest theme" data-alt-en="The Forest theme" data-alt-pt="O tema Floresta" width="1180" height="760" loading="lazy" decoding="async"></button><figcaption data-en="<b>Forest</b>" data-pt="<b>Floresta</b>"><b>Forest</b></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELAS -->
+  <section class="sect" id="shots">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <span class="kicker"><i></i><span data-en="05 · Screenshots" data-pt="05 · Telas">05 · Screenshots</span></span>
+          <h2 data-en="The real app, <em>not a mockup.</em>" data-pt="O app de verdade, <em>não é mockup.</em>">The real app, <em>not a mockup.</em></h2>
+        </div>
+        <p class="sect-sub" data-en="Captured from the app's photo mode with sample data. They follow the language you pick up top." data-pt="Capturadas pelo modo foto do app, com dados de exemplo. Elas seguem o idioma que você escolher lá em cima.">Captured from the app's photo mode with sample data. They follow the language you pick up top.</p>
+      </div>
+
+      <div class="bento">
+        <figure class="shot c-8"><button type="button" data-lightbox data-lb-en="Networks: every peer with its state and live latency" data-lb-pt="Redes: cada peer com o estado e a latência ao vivo"><img src="images/networks-en.png" alt="The Networks tab with three networks, their peers, IPs and latency, and a peer's details" data-alt-en="The Networks tab with three networks, their peers, IPs and latency, and a peer's details" data-alt-pt="A aba Redes com três redes, os peers, IPs e latência, e os detalhes de um peer" width="1180" height="760" loading="lazy" decoding="async"></button><figcaption data-en="<b>Networks.</b> Every peer with its state and live latency." data-pt="<b>Redes.</b> Cada peer com o estado e a latência ao vivo."><b>Networks.</b> Every peer with its state and live latency.</figcaption></figure>
+        <figure class="shot c-4 tall"><button type="button" data-lightbox data-lb-en="Narrow layout" data-lb-pt="Layout estreito"><img src="images/compact-en.png" alt="The narrow layout, with names and IPs stacked" data-alt-en="The narrow layout, with names and IPs stacked" data-alt-pt="O layout estreito, com nomes e IPs empilhados" width="430" height="820" loading="lazy" decoding="async"></button><figcaption data-en="<b>Narrow.</b> The layout folds for a small window." data-pt="<b>Estreito.</b> O layout se dobra numa janela pequena."><b>Narrow.</b> The layout folds for a small window.</figcaption></figure>
+        <figure class="shot c-4"><button type="button" data-lightbox data-lb-en="Activity: live network map and feed" data-lb-pt="Atividade: mapa vivo da rede e histórico"><img src="images/activity-en.png" alt="The Activity tab with a network map and a feed of recent events" data-alt-en="The Activity tab with a network map and a feed of recent events" data-alt-pt="A aba Atividade com o mapa da rede e o histórico de eventos" width="1180" height="760" loading="lazy" decoding="async"></button><figcaption data-en="<b>Activity.</b> Live map and event feed." data-pt="<b>Atividade.</b> Mapa vivo e histórico."><b>Activity.</b> Live map and event feed.</figcaption></figure>
+        <figure class="shot c-4"><button type="button" data-lightbox data-lb-en="File transfers: accept, decline, progress" data-lb-pt="Transferências: aceitar, recusar, progresso"><img src="images/transfers-en.png" alt="File transfer cards: an incoming offer with Accept and Decline, a transfer in progress and one that failed" data-alt-en="File transfer cards: an incoming offer with Accept and Decline, a transfer in progress and one that failed" data-alt-pt="Cartões de transferência: uma oferta chegando com Aceitar e Recusar, uma transferência em andamento e uma que falhou" width="1180" height="760" loading="lazy" decoding="async"></button><figcaption data-en="<b>Transfers.</b> Accept, decline, watch it arrive." data-pt="<b>Transferências.</b> Aceite, recuse, veja chegar."><b>Transfers.</b> Accept, decline, watch it arrive.</figcaption></figure>
+        <figure class="shot c-4"><button type="button" data-lightbox data-lb-en="Joining a network, by name or from public lobbies" data-lb-pt="Entrar numa rede, pelo nome ou nas redes públicas"><img src="images/join-en.png" alt="The Join network dialog with By name and Public lobbies tabs" data-alt-en="The Join network dialog with By name and Public lobbies tabs" data-alt-pt="O diálogo Entrar na rede com as abas Pelo nome e Redes públicas" width="1180" height="760" loading="lazy" decoding="async"></button><figcaption data-en="<b>Join.</b> By name, invite or public lobby." data-pt="<b>Entrar.</b> Pelo nome, convite ou rede pública."><b>Join.</b> By name, invite or public lobby.</figcaption></figure>
+        <figure class="shot c-6"><button type="button" data-lightbox data-lb-en="Settings: themes, mode and language" data-lb-pt="Configurações: temas, modo e idioma"><img src="images/settings-en.png" alt="Settings with the seven theme previews, the dark, light and system mode switch and the language choice" data-alt-en="Settings with the seven theme previews, the dark, light and system mode switch and the language choice" data-alt-pt="Configurações com as prévias dos sete temas, a escolha entre escuro, claro e sistema e o idioma" width="1180" height="760" loading="lazy" decoding="async"></button><figcaption data-en="<b>Settings.</b> Themes, mode, language and more." data-pt="<b>Configurações.</b> Temas, modo, idioma e mais."><b>Settings.</b> Themes, mode, language and more.</figcaption></figure>
+        <figure class="shot c-6"><button type="button" data-lightbox data-lb-en="Light mode" data-lb-pt="Modo claro"><img src="images/light-en.png" alt="The Networks tab in light mode" data-alt-en="The Networks tab in light mode" data-alt-pt="A aba Redes no modo claro" width="1180" height="760" loading="lazy" decoding="async"></button><figcaption data-en="<b>Light mode.</b> Every theme has one." data-pt="<b>Modo claro.</b> Todo tema tem."><b>Light mode.</b> Every theme has one.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTALAR -->
+  <section class="sect" id="install">
+    <div class="wrap">
+      <div class="sect-head">
+        <div>
+          <span class="kicker"><i></i><span data-en="06 · Install" data-pt="06 · Instalar">06 · Install</span></span>
+          <h2 data-en="One line, <em>then off to the LAN party.</em>" data-pt="Uma linha <em>e bora pra LAN.</em>">One line, <em>then off to the LAN party.</em></h2>
+        </div>
+        <p class="sect-sub" data-en="Both scripts download the latest package from <a href=&quot;https://github.com/RshaCuDeVidro/larperRadmin/releases&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>GitHub Releases</a>, so you don't need Zig. Or build it yourself." data-pt="Os dois scripts baixam o pacote do último release no <a href=&quot;https://github.com/RshaCuDeVidro/larperRadmin/releases&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>GitHub Releases</a>, sem precisar do Zig. Ou compile você mesmo.">Both scripts download the latest package from <a href="https://github.com/RshaCuDeVidro/larperRadmin/releases" target="_blank" rel="noopener">GitHub Releases</a>, so you don't need Zig. Or build it yourself.</p>
+      </div>
+
+      <div class="install">
+        <div class="tabs-box">
+          <div class="tablist" role="tablist" aria-label="Platform">
+            <button type="button" class="tab" role="tab" id="tab-linux" aria-controls="tp-linux" aria-selected="true" data-os-tab="linux"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M7 9l3 3-3 3M12 15h5" fill="none" stroke="currentColor" stroke-width="2"/></svg>Linux</button>
+            <button type="button" class="tab" role="tab" id="tab-windows" aria-controls="tp-windows" aria-selected="false" tabindex="-1" data-os-tab="windows"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5l7.5-1v7H3zM11.5 4.4 21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zM11.5 12.5H21V21l-9.5-1.4z"/></svg>Windows</button>
+            <button type="button" class="tab" role="tab" id="tab-source" aria-controls="tp-source" aria-selected="false" tabindex="-1" data-os-tab="source"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg><span data-en="From source" data-pt="Do código">From source</span></button>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="tp-linux" aria-labelledby="tab-linux">
+            <div class="code"><pre class="cmd"><code><span class="ps">$ </span>curl -fsSL https://raw.githubusercontent.com/RshaCuDeVidro/larperRadmin/main/install.sh | sh</code></pre><button type="button" class="copy-sm" data-copy="curl -fsSL https://raw.githubusercontent.com/RshaCuDeVidro/larperRadmin/main/install.sh | sh" data-en="Copy" data-pt="Copiar">Copy</button></div>
+            <ul class="notes">
+              <li data-en="Copies everything to <code>/usr/local</code>, asking for sudo when it needs to." data-pt="Copia tudo para <code>/usr/local</code> e pede o sudo quando precisa.">Copies everything to <code>/usr/local</code>, asking for sudo when it needs to.</li>
+              <li data-en="Gives <code>larperd</code> only the permission to create the virtual interface (<code>CAP_NET_ADMIN</code>)." data-pt="Dá ao <code>larperd</code> só a permissão de criar a interface virtual (<code>CAP_NET_ADMIN</code>).">Gives <code>larperd</code> only the permission to create the virtual interface (<code>CAP_NET_ADMIN</code>).</li>
+              <li data-en="Adds a menu entry, registers this computer if it has no identity yet and turns on a systemd user service that starts when you log in." data-pt="Põe o atalho no menu, registra o computador se ele ainda não tiver identidade e liga um serviço de usuário do systemd que sobe quando você entra.">Adds a menu entry, registers this computer if it has no identity yet and turns on a systemd user service that starts when you log in.</li>
+              <li data-en="Uninstall with <code>… | sh -s -- --remover</code>. Your identity stays in <code>~/.config/larperradmin</code>." data-pt="Para desinstalar: <code>… | sh -s -- --remover</code>. A identidade fica em <code>~/.config/larperradmin</code>.">Uninstall with <code>… | sh -s -- --remover</code>. Your identity stays in <code>~/.config/larperradmin</code>.</li>
+            </ul>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="tp-windows" aria-labelledby="tab-windows" hidden>
+            <div class="code"><pre class="cmd"><code><span class="ps">PS&gt; </span>irm https://raw.githubusercontent.com/RshaCuDeVidro/larperRadmin/main/install.ps1 | iex</code></pre><button type="button" class="copy-sm" data-copy="irm https://raw.githubusercontent.com/RshaCuDeVidro/larperRadmin/main/install.ps1 | iex" data-en="Copy" data-pt="Copiar">Copy</button></div>
+            <ul class="notes">
+              <li data-en="Asks for UAC once and installs to <code>C:\Program Files\larperRadmin</code>, with a Start menu shortcut." data-pt="Pede o UAC uma vez e instala em <code>C:\Program Files\larperRadmin</code>, com atalho no menu Iniciar.">Asks for UAC once and installs to <code>C:\Program Files\larperRadmin</code>, with a Start menu shortcut.</li>
+              <li data-en="Registers this computer if needed and creates a scheduled task that starts the engine as administrator when you log in, since Wintun requires it." data-pt="Registra o computador se precisar e cria uma tarefa agendada que sobe o motor como administrador quando você entra, porque o Wintun exige.">Registers this computer if needed and creates a scheduled task that starts the engine as administrator when you log in, since Wintun requires it.</li>
+              <li class="warn" data-en="Heads-up: the Windows build hasn't been tested on a real machine yet. Reports are welcome." data-pt="Atenção: o build de Windows ainda não foi testado numa máquina de verdade. Relatos são bem-vindos.">Heads-up: the Windows build hasn't been tested on a real machine yet. Reports are welcome.</li>
+            </ul>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="tp-source" aria-labelledby="tab-source" hidden>
+            <div class="code"><pre><code><span class="ps">$ </span>git clone https://github.com/RshaCuDeVidro/larperRadmin
+<span class="ps">$ </span>cd larperRadmin
+<span class="ps">$ </span>zig build gui       <span class="cm" data-en="# window + engine" data-pt="# janela + motor"># window + engine</span>
+<span class="ps">$ </span>zig build larperd   <span class="cm" data-en="# just the engine" data-pt="# só o motor"># just the engine</span></code></pre><button type="button" class="copy-sm" data-copy="git clone https://github.com/RshaCuDeVidro/larperRadmin
+cd larperRadmin
+zig build gui" data-en="Copy" data-pt="Copiar">Copy</button></div>
+            <ul class="notes">
+              <li data-en="Needs Zig 0.17." data-pt="Precisa do Zig 0.17.">Needs Zig 0.17.</li>
+              <li data-en="On Linux the engine needs <code>CAP_NET_ADMIN</code> for the virtual interface, again after every build: <code>sudo setcap cap_net_admin+ep zig-out/bin/larperd</code>" data-pt="No Linux, o motor precisa de <code>CAP_NET_ADMIN</code> para a interface virtual, de novo a cada build: <code>sudo setcap cap_net_admin+ep zig-out/bin/larperd</code>">On Linux the engine needs <code>CAP_NET_ADMIN</code> for the virtual interface, again after every build: <code>sudo setcap cap_net_admin+ep zig-out/bin/larperd</code></li>
+              <li data-en="Without it, peers still connect and can ping you, but programs on your machine won't see the network." data-pt="Sem ela, os peers ainda conectam e pingam você, mas os programas da sua máquina não enxergam a rede.">Without it, peers still connect and can ping you, but programs on your machine won't see the network.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="panel first" style="padding:20px">
+          <h3 style="margin:0;font:650 15px var(--sans)" data-en="After installing" data-pt="Depois de instalar">After installing</h3>
+          <ol>
+            <li><span data-en="<b>Open larperRadmin.</b> The window starts the engine if it isn't running yet." data-pt="<b>Abra o larperRadmin.</b> A janela sobe o motor se ele ainda não estiver rodando."><b>Open larperRadmin.</b> The window starts the engine if it isn't running yet.</span></li>
+            <li><span data-en="<b>Join a network.</b> <kbd>Ctrl J</kbd>, then the network name and password, an invite, or a public lobby." data-pt="<b>Entre numa rede.</b> <kbd>Ctrl J</kbd>, aí o nome e a senha da rede, um convite ou uma rede pública."><b>Join a network.</b> <kbd>Ctrl J</kbd>, then the network name and password, an invite, or a public lobby.</span></li>
+            <li><span data-en="<b>Play.</b> Your friends show up with their 26.x addresses, direct or through the relay." data-pt="<b>Jogue.</b> A galera aparece com os IPs 26.x, direto ou pelo relay."><b>Play.</b> Your friends show up with their 26.x addresses, direct or through the relay.</span></li>
+          </ol>
+          <a class="btn" style="align-self:flex-start" href="https://github.com/RshaCuDeVidro/larperRadmin/releases" target="_blank" rel="noopener" data-en="All releases ↗" data-pt="Todos os releases ↗">All releases ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div>
+      <a class="logo" href="#top">
+        <span class="logo-sq" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><ellipse cx="12" cy="12" rx="3.3" ry="8"/><path d="M4 12h16"/><circle class="n" cx="12" cy="4" r="1.7"/><circle class="n" cx="20" cy="12" r="1.7"/><circle class="n" cx="15.3" cy="12" r="1.3"/></svg>
+        </span>
+        <span>larperRadmin</span>
+      </a>
+      <p data-en="An independent, open-source client compatible with Radmin VPN, written in Zig." data-pt="Um cliente independente e de código aberto compatível com o Radmin VPN, escrito em Zig.">An independent, open-source client compatible with Radmin VPN, written in Zig.</p>
+      <p data-en="Engine (<code>larperd</code>): MIT. Window (<code>larper-gui</code>): GPL-3.0, because LarperKit is GPL-3.0." data-pt="Motor (<code>larperd</code>): MIT. Janela (<code>larper-gui</code>): GPL-3.0, porque o LarperKit é GPL-3.0.">Engine (<code>larperd</code>): MIT. Window (<code>larper-gui</code>): GPL-3.0, because LarperKit is GPL-3.0.</p>
+    </div>
+    <div>
+      <h4 data-en="Project" data-pt="Projeto">Project</h4>
+      <a href="https://github.com/RshaCuDeVidro/larperRadmin" target="_blank" rel="noopener" data-en="GitHub repository ↗" data-pt="Repositório no GitHub ↗">GitHub repository ↗</a>
+      <a href="https://github.com/RshaCuDeVidro/larperRadmin/releases" target="_blank" rel="noopener">Releases ↗</a>
+      <a href="https://github.com/RshaCuDeVidro/larperRadmin/issues" target="_blank" rel="noopener">Issues ↗</a>
+    </div>
+    <div>
+      <h4 data-en="Made with" data-pt="Feito com">Made with</h4>
+      <a href="https://ziglang.org/" target="_blank" rel="noopener">Zig ↗</a>
+      <a href="https://github.com/RshaCuDeVidro/LarperKit" target="_blank" rel="noopener">LarperKit ↗</a>
+      <a href="assets/fonts/OFL-inter.txt" data-en="Inter (OFL)" data-pt="Inter (OFL)">Inter (OFL)</a>
+      <a href="assets/fonts/OFL-jetbrainsmono.txt">JetBrains Mono (OFL)</a>
+    </div>
+    <div class="legal">
+      <p data-en="Not affiliated with Famatech. Radmin VPN is a trademark of Famatech. No Famatech code or binaries are distributed." data-pt="Sem ligação com a Famatech. Radmin VPN é uma marca da Famatech. Nenhum código ou binário da Famatech é distribuído.">Not affiliated with Famatech. Radmin VPN is a trademark of Famatech. No Famatech code or binaries are distributed.</p>
+      <p data-en="No trackers, no external requests." data-pt="Sem rastreadores, sem requisições externas.">No trackers, no external requests.</p>
+    </div>
+  </div>
+</footer>
+
+<div class="modal" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <div class="lb-box">
+    <img id="lb-img" src="data:," alt="">
+    <div class="lb-cap">
+      <span id="lb-cap"></span>
+      <button type="button" class="pill-btn ico" data-lb-prev aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+      <button type="button" class="pill-btn ico" data-lb-next aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+      <button type="button" class="pill-btn" data-lb-close>Esc</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+  <div class="pal-box">
+    <input type="text" id="pal-in" class="pal-in" role="combobox" aria-expanded="true" aria-controls="pal-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" data-ph-en="Jump to a section, theme or command…" data-ph-pt="Ir para uma seção, tema ou comando…" placeholder="Jump to a section, theme or command…">
+    <ul class="pal-list" id="pal-list" role="listbox" aria-label="Results"></ul>
+    <div class="pal-foot" data-en="↑↓ move · Enter run · F2 next theme · Esc close" data-pt="↑↓ mover · Enter executar · F2 próximo tema · Esc fechar">↑↓ move · Enter run · F2 next theme · Esc close</div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

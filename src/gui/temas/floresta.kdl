@@ -1,0 +1,15 @@
+theme "floresta"
+colors mode=dark {
+    bg "#0b100e"; rail "#090d0b"; sidebar "#0e1412"; surface "#121a16"; elevated "#18221d"; overlay "#1e2a24"
+    text "#e5eee8"; muted "#9bb0a4"; faint "#64786d"; accent "#34d399"; accent-text "#03140c"; link "#7cc7ff"
+    border "alpha(#ffffff, 0.07)"; hover "alpha(#ffffff, 0.04)"; selected "alpha(#34d399, 0.12)"
+    online "#34d399"; idle "#f0b44c"; dnd "#ef6461"; danger "#ef6461"; shadow "alpha(#000000, 0.55)"
+}
+colors mode=light {
+    bg "#f2f6f3"; rail "#e9efeb"; sidebar "#ecf2ee"; surface "#ffffff"; elevated "#eef3ef"; overlay "#ffffff"
+    text "#16211b"; muted "#55665c"; faint "#8e9d94"; accent "#0e9f6e"; accent-text "#ffffff"; link "#2a73c9"
+    border "alpha(#16211b, 0.09)"; hover "alpha(#16211b, 0.04)"; selected "alpha(#0e9f6e, 0.10)"
+    online "#0e9f6e"; idle "#c98408"; dnd "#d9443e"; danger "#d9443e"; shadow "alpha(#16211b, 0.13)"
+}
+metrics radius=9
+layout { stack { topography color="alpha(@accent, 0.07)" levels=16 seed=11; spacer } }

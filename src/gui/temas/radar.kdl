@@ -1,0 +1,15 @@
+theme "radar"
+colors mode=dark {
+    bg "#0c0c0b"; rail "#090908"; sidebar "#10100e"; surface "#151513"; elevated "#1c1c19"; overlay "#23231f"
+    text "#eeeae2"; muted "#aaa496"; faint "#6f6a5f"; accent "#f5a524"; accent-text "#1a1003"; link "#f5c46b"
+    border "alpha(#ffffff, 0.07)"; hover "alpha(#ffffff, 0.04)"; selected "alpha(#f5a524, 0.12)"
+    online "#7bd88f"; idle "#f5a524"; dnd "#ef6461"; danger "#ef6461"; shadow "alpha(#000000, 0.6)"
+}
+colors mode=light {
+    bg "#f8f5ef"; rail "#f0ece4"; sidebar "#f2eee7"; surface "#fffdf9"; elevated "#f3efe7"; overlay "#fffdf9"
+    text "#24201a"; muted "#665f53"; faint "#9e968a"; accent "#c47a07"; accent-text "#ffffff"; link "#a8660a"
+    border "alpha(#24201a, 0.10)"; hover "alpha(#24201a, 0.04)"; selected "alpha(#c47a07, 0.10)"
+    online "#2f9a52"; idle "#c47a07"; dnd "#d4453f"; danger "#d4453f"; shadow "alpha(#24201a, 0.13)"
+}
+metrics radius=8
+layout { stack { radar color="alpha(@accent, 0.07)" color2="alpha(@accent, 0.10)" rings=6 center-x=0.86 center-y=0.82 seed=5; spacer } }

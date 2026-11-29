@@ -1,0 +1,18 @@
+// terminal — monoespaçado, fósforo verde no preto, cantos quadrados e sem sombra. A tela
+// ganha linhas de varredura leves por cima.
+theme "terminal"
+fonts ui="mono"
+colors mode=dark {
+    bg "#050806"; rail "#040604"; sidebar "#070b08"; surface "#0a0f0b"; elevated "#0f1611"; overlay "#0c130e"
+    text "#c9f5cf"; muted "#7fbf8a"; faint "#4f7a58"; accent "#39ff88"; accent-text "#03140a"; link "#7dffb5"
+    border "alpha(#39ff88, 0.22)"; hover "alpha(#39ff88, 0.07)"; selected "alpha(#39ff88, 0.13)"
+    online "#39ff88"; idle "#ffcc33"; dnd "#ff5f56"; danger "#ff5f56"; shadow "alpha(#000000, 0)"
+}
+colors mode=light {
+    bg "#f3f0e6"; rail "#ebe7db"; sidebar "#efebe0"; surface "#f8f6ee"; elevated "#ece8dc"; overlay "#faf8f1"
+    text "#1b2a1e"; muted "#46624c"; faint "#88998b"; accent "#0a8f4a"; accent-text "#ffffff"; link "#0a7a40"
+    border "alpha(#0a8f4a, 0.30)"; hover "alpha(#0a8f4a, 0.06)"; selected "alpha(#0a8f4a, 0.10)"
+    online "#0a8f4a"; idle "#b47b00"; dnd "#c8382f"; danger "#c8382f"; shadow "alpha(#000000, 0)"
+}
+metrics radius=2
+layout { stack { spacer } }

@@ -1,0 +1,15 @@
+theme "violeta"
+colors mode=dark {
+    bg "#0d1017"; rail "#0a0d13"; sidebar "#10141b"; surface "#141921"; elevated "#1b212b"; overlay "#222935"
+    text "#e8ebf1"; muted "#9ea6b6"; faint "#697184"; accent "#8b7cf6"; accent-text "#ffffff"; link "#8fb8ff"
+    border "alpha(#ffffff, 0.07)"; hover "alpha(#ffffff, 0.04)"; selected "alpha(#8b7cf6, 0.14)"
+    online "#3dd68c"; idle "#f2b64c"; dnd "#ef5b6b"; danger "#ef5b6b"; shadow "alpha(#000000, 0.55)"
+}
+colors mode=light {
+    bg "#f4f4f8"; rail "#ececf2"; sidebar "#eeeef4"; surface "#ffffff"; elevated "#f1f1f6"; overlay "#ffffff"
+    text "#1b1d27"; muted "#5d6275"; faint "#9599a9"; accent "#6c5ce7"; accent-text "#ffffff"; link "#3a6fe0"
+    border "alpha(#1b1d27, 0.09)"; hover "alpha(#1b1d27, 0.04)"; selected "alpha(#6c5ce7, 0.10)"
+    online "#16a463"; idle "#cf870b"; dnd "#e0444f"; danger "#e0444f"; shadow "alpha(#1b1d27, 0.14)"
+}
+metrics radius=9
+layout { stack { aurora color="alpha(@accent, 0.10)" color2="alpha(@online, 0.05)" seed=7; spacer } }

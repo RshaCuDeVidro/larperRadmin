@@ -1,0 +1,7 @@
+.zig-cache
+.zig-global-cache
+# zig-out e zig-pkg são links para /mnt/uwu: sem a barra, a regra pega o link também.
+zig-out
+zig-pkg
+dist/
+zig-out-windows
