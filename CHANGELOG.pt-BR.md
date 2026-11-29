@@ -2,7 +2,16 @@
 
 [English](CHANGELOG.md) · **Português**
 
-## 0.1.0 (ainda sem release)
+## 0.1.1 (29/11/2026)
+
+- **Pacote do Linux corrigido.** A 0.1.0 saiu compilada para o processador da máquina do CI e
+  quebrava com "Illegal instruction" em processadores sem AVX-512. Agora os pacotes saem para o
+  x86-64 básico e rodam em qualquer PC de 64 bits.
+- **Instaladores em inglês.** O `install.sh` e o `install.ps1` agora falam inglês, com opções
+  novas: `--uninstall`, `--file`, `--from-source`, `--no-service` e `--prefix` no Linux, e
+  `-Uninstall` e `-File` no Windows. Os nomes antigos em português continuam valendo.
+
+## 0.1.0 (29/11/2026)
 
 A primeira versão pública.
 
@@ -29,3 +38,5 @@ A primeira versão pública.
 - **Backup cifrado da identidade** (Argon2id + AES-256-GCM).
 - **Instaladores.** O `install.sh` instala no Linux, com serviço de usuário do systemd. O
   `install.ps1` instala no Windows, com tarefa agendada. Os dois conferem o SHA-256 do pacote.
+- **Windows só pelo relay por enquanto.** A rede do Zig 0.17 no Windows ainda falha no UDP,
+  então os caminhos diretos ficam desligados lá até isso ser resolvido.

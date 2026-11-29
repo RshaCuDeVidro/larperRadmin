@@ -26,7 +26,9 @@ case $ALVO in
 esac
 
 echo "== compilando $ALVO"
-(cd "$RAIZ" && zig build larperd gui -Doptimize=ReleaseSafe -Dtarget="$ZT" --prefix "$PKG")
+# -Dcpu=baseline: o x86-64 básico. Com o "native", o binário sai com as instruções da máquina do
+# CI (AVX-512, por exemplo) e morre com "Illegal instruction" num processador mais velho.
+(cd "$RAIZ" && zig build larperd gui -Doptimize=ReleaseSafe -Dtarget="$ZT" -Dcpu=baseline --prefix "$PKG")
 rm -f "$PKG"/bin/*.pdb
 
 mkdir -p "$PKG/share/larper-radmin"

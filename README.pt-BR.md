@@ -49,8 +49,9 @@ curl -fsSL https://raw.githubusercontent.com/RshaCuDeVidro/larperRadmin/main/ins
 Copia para `/usr/local` (pede o sudo), dá ao `larperd` só a permissão de criar a interface
 virtual, põe o atalho no menu, registra o computador se ele ainda não tiver identidade, instala a
 regra do polkit do DNS `.larper` e liga o serviço de usuário do systemd. A SDL3 vai no pacote.
-Opções: `--remover`, `--sem-servico`, `--arquivo PACOTE.tar.gz`, `--do-codigo` (compila deste
-repositório) e `--prefixo PASTA`.
+Opções: `--uninstall`, `--no-service`, `--file PACOTE.tar.gz`, `--from-source` (compila deste
+repositório) e `--prefix PASTA`, passadas com `curl … | sh -s -- --uninstall` (os nomes antigos
+em português, como `--remover`, continuam valendo).
 
 **Windows** (PowerShell):
 
@@ -60,7 +61,7 @@ irm https://raw.githubusercontent.com/RshaCuDeVidro/larperRadmin/main/install.ps
 
 Pede o UAC uma vez, instala em `C:\Program Files\larperRadmin`, põe o atalho no menu Iniciar,
 registra o computador se precisar e cria a tarefa agendada que sobe o serviço como administrador
-ao entrar no Windows (o Wintun exige), sem perguntar de novo. `-Remover` desinstala.
+ao entrar no Windows (o Wintun exige), sem perguntar de novo. `-Uninstall` desinstala.
 
 ## Usar
 

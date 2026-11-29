@@ -51,8 +51,9 @@ curl -fsSL https://raw.githubusercontent.com/RshaCuDeVidro/larperRadmin/main/ins
 It installs to `/usr/local` (asks for sudo), gives `larperd` only the permission to create the
 virtual interface, adds the menu shortcut, registers the computer if it has no identity yet,
 installs the polkit rule for the `.larper` DNS and turns on the systemd user service. SDL3
-comes in the package. Options: `--remover` (uninstall), `--sem-servico` (no service),
-`--arquivo PACKAGE.tar.gz`, `--do-codigo` (build from this repository) and `--prefixo DIR`.
+comes in the package. Options: `--uninstall`, `--no-service`, `--file PACKAGE.tar.gz`,
+`--from-source` (build from this repository) and `--prefix DIR`; pass them with
+`curl … | sh -s -- --uninstall`.
 
 **Windows** (PowerShell):
 
@@ -62,8 +63,8 @@ irm https://raw.githubusercontent.com/RshaCuDeVidro/larperRadmin/main/install.ps
 
 It asks for UAC once, installs to `C:\Program Files\larperRadmin`, adds the Start menu
 shortcut, registers the computer if needed and creates the scheduled task that starts the
-service as administrator at logon (Wintun needs it), without asking again. `-Remover`
-uninstalls.
+service as administrator at logon (Wintun needs it), without asking again. `-Uninstall`
+removes it.
 
 ## Using it
 

@@ -33,7 +33,7 @@ const relay = larper.relay;
 
 const host_oficial = "148.113.190.78";
 /// A versão que aparece no "Sobre" e na checagem de atualização.
-const versao_local = "0.1.0";
+const versao_local = "0.1.1";
 const url_ultima_versao = "https://api.github.com/repos/RshaCuDeVidro/larperRadmin/releases/latest";
 /// O nome da interface virtual (no Linux, `%d` vira o primeiro número livre).
 const nome_interface = if (builtin.os.tag == .windows) "larperRadmin" else "larper%d";

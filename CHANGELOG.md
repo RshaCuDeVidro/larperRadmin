@@ -2,7 +2,16 @@
 
 **English** · [Português](CHANGELOG.pt-BR.md)
 
-## 0.1.0 (unreleased)
+## 0.1.1 (2026-11-29)
+
+- **Linux package fixed.** 0.1.0 was built for the CPU of the CI machine and crashed with
+  "Illegal instruction" on processors without AVX-512. The packages are now built for baseline
+  x86-64 and run on any 64-bit PC.
+- **Installers in English.** `install.sh` and `install.ps1` now speak English, with new option
+  names: `--uninstall`, `--file`, `--from-source`, `--no-service` and `--prefix` on Linux, and
+  `-Uninstall` and `-File` on Windows. The old Portuguese names still work.
+
+## 0.1.0 (2026-11-29)
 
 The first public version.
 
@@ -29,3 +38,5 @@ The first public version.
 - **Encrypted identity backup** (Argon2id + AES-256-GCM).
 - **Installers.** `install.sh` installs on Linux with a systemd user service. `install.ps1`
   installs on Windows with a scheduled task. Both check the package's SHA-256.
+- **Windows runs relay-only for now.** Zig 0.17's networking on Windows still fails on UDP, so
+  the direct paths are off there until that's fixed.
