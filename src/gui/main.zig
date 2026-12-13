@@ -2,6 +2,8 @@
 //! local, e cada mudança acorda o laço com `lk.window.wake`. Sem daemon, a janela o sobe (se a
 //! preferência deixar) ou mostra o serviço parado, com o botão para iniciar.
 //!   zig build run-gui
+//! --new-window: abre uma janela nova mesmo havendo outra instância (é o que o .desktop usa;
+//! no Wayland a instância antiga não consegue levantar/focar a própria janela).
 //! --fonts <pasta> ou LARPER_FONTS: as fontes (padrão: ../share/larper-radmin/fonts a partir
 //! do binário).
 //! LARPER_GUI_SHOT=<png>: desenha sem janela (com SDL_VIDEO_DRIVER=offscreen), grava o quadro
@@ -990,10 +992,17 @@ pub fn main(init: std.process.Init) !void {
     lk.components.register();
     const env = init.environ_map;
     const foto = env.get("LARPER_GUI_SHOT");
+    const args = try init.minimal.args.toSlice(init.arena.allocator());
+    var janela_nova = false;
+    for (args[1..]) |a| {
+        if (std.mem.eql(u8, a, "--new-window")) janela_nova = true;
+    }
     // Instância única: se já houver uma janela rodando (mesmo escondida na bandeja), traz pra frente e sai.
+    // `--new-window` pula isso: é o que o .desktop usa, porque no Wayland a instância antiga
+    // não consegue levantar/focar a janela dela (SDL_RaiseWindow segue a política do compositor).
     var inst_path: ?[]const u8 = null;
     var inst_srv: ?std.Io.net.Server = null;
-    if (builtin.os.tag != .windows and foto == null) {
+    if (builtin.os.tag != .windows and foto == null and !janela_nova) {
         if (caminhoInstancia(init.arena.allocator(), env)) |inst| {
             if (inst.compartilhada and !socketNosso(inst.path)) {
                 std.log.warn("{s} não é deste usuário: a janela sobe sem a instância única", .{inst.path});
@@ -1111,7 +1120,6 @@ pub fn main(init: std.process.Init) !void {
     aplicarTema(app);
 
     // `--fonts <pasta>`: o `zig build run-gui` aponta para as fontes do build.
-    const args = try init.minimal.args.toSlice(init.arena.allocator());
     var fontes_arg: ?[]const u8 = null;
     for (args[1..], 1..) |a, i| if (std.mem.eql(u8, a, "--fonts") and i + 1 < args.len) {
         fontes_arg = args[i + 1];
