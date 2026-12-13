@@ -142,6 +142,9 @@ $SUDO cp -r "$SRC/share/larper-radmin" "$PREFIX/share/larper-radmin"
 for t in 16 24 32 48 64 128 256 512; do
     $SUDO install -Dm644 "$SRC/share/icons/hicolor/${t}x$t/apps/larper-radmin.png" "$PREFIX/share/icons/hicolor/${t}x$t/apps/larper-radmin.png"
 done
+# A SDL remove XDG_ACTIVATION_TOKEN ao abrir a janela e deixa um entry nulo no environ: o Zig
+# estoura ao spawnar o systemctl. O KDE manda o token; tirá-lo antes do app evitar o crash.
+# --new-window abre uma janela nova (o handoff de instância única não levanta a janela no Wayland).
 DESKTOP=$TMP/larper-radmin.desktop
 cat > "$DESKTOP" <<EOF
 [Desktop Entry]
@@ -150,7 +153,7 @@ Name=larperRadmin
 GenericName=VPN
 Comment=Radmin VPN client
 Comment[pt_BR]=Cliente do Radmin VPN
-Exec=$PREFIX/bin/larper-gui
+Exec=env -u XDG_ACTIVATION_TOKEN $PREFIX/bin/larper-gui --new-window
 Icon=larper-radmin
 Categories=Network;
 Keywords=radmin;vpn;lan;
